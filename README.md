@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/screenshot.png" alt="ScreenTags — panel de control y etiqueta flotante" width="820" />
+</p>
+
+<p align="center">
   <a href="#-español">Español</a> · <a href="#-english">English</a> · <a href="#-português">Português</a>
 </p>
 

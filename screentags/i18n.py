@@ -210,7 +210,12 @@ def get_language() -> str:
     return _current
 
 
+def t_for(language: str, key: str, **kwargs: object) -> str:
+    """Traduce una clave a un idioma concreto (con respaldo en inglés)."""
+    text = _STRINGS.get(language, {}).get(key) or _STRINGS[DEFAULT_LANGUAGE].get(key, key)
+    return text.format(**kwargs) if kwargs else text
+
+
 def t(key: str, **kwargs: object) -> str:
     """Traduce una clave al idioma actual (con respaldo en inglés)."""
-    text = _STRINGS.get(_current, {}).get(key) or _STRINGS[DEFAULT_LANGUAGE].get(key, key)
-    return text.format(**kwargs) if kwargs else text
+    return t_for(_current, key, **kwargs)

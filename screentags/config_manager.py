@@ -16,6 +16,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List
 
+from . import i18n
+
 APP_NAME = "ScreenTags"
 MAX_LABELS = 50
 MAX_TEXT_LENGTH = 200
@@ -137,7 +139,9 @@ def _sanitize_label(raw: Any) -> LabelConfig:
 
 
 def _default_config() -> AppConfig:
-    return AppConfig(labels=[LabelConfig.new_default()])
+    # Primera etiqueta en el idioma de Windows (el que usará la app al iniciar)
+    text = i18n.t_for(i18n.detect_system_language(), "default.label", n=1)
+    return AppConfig(labels=[LabelConfig.new_default(text=text)])
 
 
 # ---------- Carga y guardado ----------

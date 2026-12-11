@@ -21,6 +21,8 @@ class ConfigTests(unittest.TestCase):
         cfg = load_config(self.path)
         self.assertEqual(len(cfg.labels), 1)
         self.assertTrue(self.path.exists())
+        expected = i18n.t_for(i18n.detect_system_language(), "default.label", n=1)
+        self.assertEqual(cfg.labels[0].text, expected)
 
     def test_roundtrip(self):
         cfg = load_config(self.path)
