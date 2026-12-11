@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Compilación (PyInstaller) — los ejecutables se publican en GitHub Releases, no en el repo
+build/
+dist/
+*.exe
+*.zip
+
+# Configuración local del usuario (puede contener nombres de cámaras o lugares)
+labels_config.json
+
+# Secretos y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+credentials*.json
+
+# Editores y sistema
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
